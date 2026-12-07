@@ -43,6 +43,17 @@ body {
   line-height: 1.6;
 }
 
+/* 主菜单独占视口：井壁暗下去，中间留一张被提灯照着的纸。
+   进局之后 :has() 不匹配，版式回到浅色顶栏。 */
+body:has(#view-menu:not([hidden])) {
+  background: #100e0c;
+}
+body:has(#view-menu:not([hidden])) #app {
+  max-width: none;
+  padding: 0;
+  background: transparent;
+}
+
 #app {
   display: flex;
   flex-direction: column;
@@ -87,6 +98,7 @@ body {
 }
 
 .topbar .loc { font-weight: 500; color: var(--text); }
+.loc-seg { color: var(--gold); font-weight: 600; }
 .topbar .turn { margin-left: auto; }
 .topbar .seed { font-variant-numeric: tabular-nums; color: var(--hint); }
 
@@ -742,10 +754,13 @@ html.dev-on .rp-dev { display: inline; }
   max-width: 520px;
   margin: 0 auto 12px;
   padding: 22px 24px;
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background:
+    linear-gradient(180deg, rgba(255, 250, 240, .7), transparent 40px),
+    #f7f1e4;
+  border: 1px solid #c4a46a;
   border-radius: var(--radius);
   text-align: center;
+  box-shadow: 0 16px 40px rgba(44, 44, 42, .1);
 }
 
 /* 不设 background/color —— 交给 .mt-* 提供类型色，避免同级选择器按顺序互相盖 */
@@ -790,6 +805,9 @@ html.dev-on .rp-dev { display: inline; }
 .placeholder.np {
   position: absolute;
   inset: 0;
+  background: var(--panel);
+  border-color: var(--border);
+  box-shadow: none;
   z-index: 30;
   margin: 0;
   align-items: stretch;
@@ -1306,39 +1324,130 @@ button, .card, .mnode, .np-opt, .np-pick { touch-action: manipulation; }
 /* ---------- 主菜单（M55）---------- */
 
 .view-menu {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   /* 图鉴等长内容页：允许滚动（配合 .menu-box 的 margin:auto，
      内容不超屏时依旧居中，超屏时贴顶可滚 —— 修复顶部截断） */
   overflow-y: auto;
+  background:
+    radial-gradient(ellipse 62% 42% at 50% 12%, rgba(224, 160, 70, .28), transparent 62%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(0, 0, 0, .45), transparent 55%),
+    linear-gradient(180deg, #1a1410 0%, #2c241c 42%, #120f0c 100%);
+}
+.view-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 52px, rgba(255, 214, 150, .045) 52px 53px),
+    linear-gradient(90deg, rgba(0, 0, 0, .5), transparent 16%, transparent 84%, rgba(0, 0, 0, .5));
 }
 
 .menu-box {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 720px;
+  max-width: 860px;
   margin: auto; /* flex 子项 auto 边距：不超屏时垂直居中；超屏时边距归零、容器滚动 */
-  padding: 28px 20px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: 32px 28px 28px;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 240, .72), transparent 56px),
+    #f6f0e4;
+  border: 1px solid #c4a46a;
+  border-radius: 14px;
   text-align: center;
+  box-shadow:
+    0 0 0 1px rgba(70, 44, 12, .28),
+    0 28px 70px rgba(0, 0, 0, .5),
+    inset 0 1px 0 rgba(255, 255, 255, .65);
+}
+
+.menu-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .46em;
+  text-indent: .46em;
+  color: #8a5a1e;
 }
 
 .menu-title {
-  font-size: 42px;
+  font-size: 52px;
   font-weight: 700;
-  letter-spacing: 0.35em;
-  text-indent: 0.35em; /* 抵消末字的字距，视觉居中 */
-  color: var(--text);
+  letter-spacing: 0.42em;
+  text-indent: 0.42em; /* 抵消末字的字距，视觉居中 */
+  color: #241c14;
+  line-height: 1.15;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
 }
 
 .menu-sub {
-  margin: 2px 0 22px;
-  font-size: 11px;
-  color: var(--hint);
-  letter-spacing: 0.22em;
+  margin: 6px 0 14px;
+  font-size: 13px;
+  color: #6a5340;
+  letter-spacing: 0.12em;
 }
+
+.menu-marks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 18px;
+}
+.mm-cap {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .32em;
+  text-indent: .32em;
+  color: #8a5a1e;
+}
+.mm-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+.mm { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mm-name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #3a2e22;
+}
+.mm-ticks { display: flex; gap: 4px; }
+.mm-ticks i {
+  display: block;
+  width: 10px;
+  height: 18px;
+  border-radius: 2px;
+  background: rgba(90, 60, 20, .08);
+  box-shadow: inset 0 0 0 1px rgba(138, 90, 30, .35);
+}
+.mm-ticks i.is-on {
+  background: linear-gradient(180deg, #f0d48a, #b8862e);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 210, .7);
+}
+
+.view-menu .btn-primary {
+  background: linear-gradient(180deg, #c4893a 0%, #8a5418 100%);
+  border-color: #6a3e10;
+  color: #fff8ee;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 160, .4), 0 8px 16px rgba(80, 40, 8, .22);
+}
+.view-menu .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+.view-menu .btn-ghost {
+  background: rgba(255, 255, 255, .45);
+  border-color: #c4b49a;
+}
+.view-menu .set-danger {
+  color: #a33a33;
+  border-color: #a33a33;
+  background: rgba(255, 255, 255, .55);
+}
+.menu-title { animation: menu-lantern 5.2s ease-in-out infinite; }
+@keyframes menu-lantern {
+  0%, 100% { text-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
+  50% { text-shadow: 0 1px 0 rgba(255, 255, 255, .55), 0 0 22px rgba(196, 137, 58, .55); }
+}
+html.fx-off .menu-title { animation: none; }
 
 .menu-page { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .menu-page[hidden] { display: none; }
@@ -1371,10 +1480,11 @@ button, .card, .mnode, .np-opt, .np-pick { touch-action: manipulation; }
 }
 
 .mchar {
-  width: 200px;
-  padding: 12px 10px;
-  background: var(--panel-2);
-  border: 2px solid var(--border);
+  width: 240px;
+  padding: 12px 12px 14px;
+  background: rgba(255, 255, 255, .55);
+  border: 2px solid #e0d3bc;
+  border-top: 3px solid var(--accent, var(--border));
   border-radius: var(--radius);
   cursor: pointer;
   transition: border-color .15s, box-shadow .15s, transform .15s;
@@ -1421,9 +1531,18 @@ button, .card, .mnode, .np-opt, .np-pick { touch-action: manipulation; }
 
 .mchar-lock-icon { font-size: 22px; }
 
-.mchar-name { font-size: 15px; font-weight: 700; margin-top: 8px; }
-.mchar-role { font-size: 11px; color: var(--hint); }
+.mchar-name { font-size: 16px; font-weight: 700; margin-top: 8px; color: #241c14; }
+.mchar-role { font-size: 11px; color: #8a5a1e; letter-spacing: .08em; }
 .mchar-dl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.mchar-kit { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.55; text-align: left; }
+.mchar-quote {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #6a5340;
+  font-style: italic;
+  text-align: left;
+}
 .mchar-blurb { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
 
 /* 深度等级排：DL1–DL10 */
@@ -1453,6 +1572,12 @@ button, .card, .mnode, .np-opt, .np-pick { touch-action: manipulation; }
 .mdl-btn:disabled { opacity: .35; cursor: not-allowed; }
 
 .menu-hint { font-size: 11px; color: var(--hint); min-height: 1.4em; }
+.view-menu .menu-hint {
+  max-width: 640px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #5c4a38;
+}
 
 .menu-actions { display: flex; gap: 10px; margin-top: 8px; }
 
@@ -1754,14 +1879,36 @@ button, .card, .mnode, .np-opt, .np-pick { touch-action: manipulation; }
 
 /* 通关结局块：压在结算数据上面，是这一屏的主角 */
 .ph-ending {
-  max-width: 480px; align-self: center; text-align: left;
-  padding: 12px 16px; margin: 6px 0 10px;
-  background: var(--panel-2); border: 1px solid var(--gold); border-radius: 10px;
-  font-size: 13px; line-height: 1.9; color: var(--text);
+  max-width: 520px; align-self: center; text-align: left;
+  padding: 14px 18px; margin: 6px 0 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 240, .7), transparent 22px),
+    #f7f1e4;
+  border: 1px solid #c4a46a; border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 10px 24px rgba(44, 44, 42, .06);
+  font-size: 14px; line-height: 1.9; color: var(--text);
 }
 .ph-ending-t {
   display: block; font-weight: 700; color: var(--gold);
   letter-spacing: .18em; margin-bottom: 4px;
+}
+
+.rflavor {
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  font-style: italic;
+  color: #6a5340;
+}
+
+.np-lore {
+  padding: 12px 14px;
+  border-left: 3px solid var(--gold);
+  background: #fbf6ea;
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.85;
 }
 
 /* ==================== Boss 词条 + 图鉴贴士（M80 / R5）==================== */

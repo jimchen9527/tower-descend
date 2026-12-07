@@ -234,6 +234,41 @@ const RELICS = {
   },
 };
 
+// 遗物旁白。不进 RELICS 本体 —— 效果文案（text）仍是唯一的规则句，
+// 旁白只在商店 / 宝箱 / 背包 / 图鉴里跟在规则后面，给一件东西来历。
+const RELIC_FLAVOR = {
+  shaft_pendant: '井口卖绳子的人说，这东西认得回来的人。',
+  shaft_shard: '从井壁上敲下来的。它还在往下长。',
+  brass_gear: '咬合声很轻，像有人在墙的另一侧继续上班。',
+  wax_seal: '火漆还软。盖章的人离开得并不久。',
+  old_lamp: '灯油是新的。没人承认自己添过。',
+  chalk_mark: '上一支队伍用粉笔标过价。商店认这个。',
+  leather_strap: '勒紧之后，呼吸反而稳了。',
+  rat_fang: '鼠群把能咬动的都咬过。这颗牙咬不动。',
+  alloy_compass: '指针不指北。它指更深处。',
+  moss_charm: '苔藓只在没人流血的地方长。',
+  miners_gloves: '掌心的茧比皮厚。',
+  soot_charm: '灰是烧过的证据，也能换成钱。',
+  herb_pouch: '叶子还绿。在这下面，绿是一种奢侈。',
+  warm_shawl: '有人把体温留在布料里。',
+  ledger_page: '账本缺了半页。剩下的数字对你更有利。',
+  iron_lung: '吸进去的是井里的空气，吐出来的还是。',
+  guardian_idol: '神像的手心朝上。它替你挡过一次，就会再挡。',
+  ember_heart: '摸上去是温的。不是你的体温。',
+  gold_scale: '秤盘永远倾向还没拿的那一边。',
+  wide_belt: '多一格，就多一次选择。井下这叫活命。',
+  blood_pact: '血写的字，比刻在墙上的更难擦。',
+  deep_lantern: '光只照得见下一步。下一步通常就够了。',
+  rope_scrap: '断过一次的绳子，结打得更死。',
+  ember_reader: '它不预言。它只是把值班日志提前翻开三页。',
+};
+
+function relicFlavorHtml(r) {
+  if (!r) return '';
+  const line = RELIC_FLAVOR[r.id];
+  return line ? '<div class="rflavor">' + line + '</div>' : '';
+}
+
 // 可掉落池：只有 ready 的遗物
 function relicPool() {
   return Object.keys(RELICS).filter(function (k) {

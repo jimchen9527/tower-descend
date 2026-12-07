@@ -243,6 +243,7 @@ const NodePanel = {
         '<div class="npc-name">' + r.name + '</div>' +
         '<div class="npc-type">' + (RARITY_NAMES[r.rarity] || r.rarity) + ' · 遗物</div>' +
         '<div class="npc-text">' + r.text + '</div>' +
+        (typeof relicFlavorHtml === 'function' ? relicFlavorHtml(r) : '') +
         '</div>' +
         (it.sold
           ? '<div class="np-sold">已买下</div>'
@@ -330,7 +331,8 @@ const NodePanel = {
     if (r.kind === 'relic') {
       const rel = RELICS[r.relicId];
       text = '撬开锁扣，里面只有一样东西——「' + rel.name + '」。<br>' +
-             '<span class="np-dim">' + rel.text + '</span>';
+             '<span class="np-dim">' + rel.text + '</span>' +
+             (typeof relicFlavorHtml === 'function' ? relicFlavorHtml(rel) : '');
     } else if (r.kind === 'potion') {
       const p = POTIONS[r.potionId];
       text = '锁扣里藏着一瓶「' + p.name + '」。<br>' +
@@ -449,6 +451,7 @@ const NodePanel = {
       '<div class="npc-name">' + r.name + '</div>' +
       '<div class="npc-type">' + (RARITY_NAMES[r.rarity] || r.rarity) + ' · 遗物</div>' +
       '<div class="npc-text">' + r.text + '</div>' +
+      (typeof relicFlavorHtml === 'function' ? relicFlavorHtml(r) : '') +
       '</div>'
     );
   },
@@ -491,7 +494,7 @@ const NodePanel = {
     }
 
     return (
-      '<div class="np-text">' + (def.lore || '') + '</div>' +
+      (def.lore ? '<div class="np-text np-lore">' + def.lore + '</div>' : '') +
       '<div class="np-bossstats">' +
       (affixLine ? affixLine : '') +
       '<span>生命 ' + Math.round(def.hpMin * scale) + '</span>' +
@@ -517,6 +520,7 @@ const NodePanel = {
       '<div class="npc-name">' + r.name + '</div>' +
       '<div class="npc-type">' + (RARITY_NAMES[r.rarity] || r.rarity) + ' · 遗物</div>' +
       '<div class="npc-text">' + r.text + '</div>' +
+      (typeof relicFlavorHtml === 'function' ? relicFlavorHtml(r) : '') +
       '</div></div>'
     );
   },

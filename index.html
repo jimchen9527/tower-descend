@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="竖井">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>竖井 · 下潜原型 M89</title>
-<link rel="stylesheet" href="css/style.css?v=M88">
+<title>竖井</title>
+<link rel="stylesheet" href="css/style.css?v=M107">
 <!-- 图形层单独一个文件：摘掉这个 link，界面就退回纯布局态（M8） -->
 <link rel="stylesheet" href="css/art.css?v=M87">
 </head>
@@ -20,7 +20,7 @@
 <div id="app">
 
   <header class="topbar">
-    <div class="loc"><span id="act-name">—</span> · <span id="loc-depth">D1</span> · <span id="loc-type">入口</span></div>
+    <div class="loc"><span id="act-name">—</span><span id="loc-seg" class="loc-seg" hidden></span> · <span id="loc-depth">D1</span> · <span id="loc-type">入口</span></div>
     <div class="turn" id="turn-box" hidden>第 <span id="turn-num">1</span> 回合</div>
     <div class="runinfo">
       <span class="rp rp-key">HP <b id="run-hp">75</b>/<b id="run-maxhp">75</b></span>
@@ -49,8 +49,10 @@
     <!-- ============ 主菜单视图（M55）============ -->
     <section id="view-menu" class="view view-menu" hidden>
       <div class="menu-box">
+        <div class="menu-kicker">TOWER DESCEND</div>
         <div class="menu-title">竖井</div>
-        <div class="menu-sub">TOWER DESCEND · 下潜原型</div>
+        <div class="menu-sub">井壁上的刻痕，就是你下潜的次数。</div>
+        <div id="menu-marks" class="menu-marks" aria-label="井壁刻痕"></div>
 
         <!-- 主页：开始 / 继续 -->
         <div id="menu-main" class="menu-page">
@@ -173,7 +175,7 @@
      云功能整块退场，游戏照常（本地存档不受影响）。 -->
 <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script src="js/core/rng.js"></script>
-<script src="js/data/characters.js"></script>
+<script src="js/data/characters.js?v=M107"></script>
 <script src="js/data/acts.js?v=M62b"></script>
 <script src="js/data/cards.js?v=M67"></script>
 <!-- 各角色的卡池必须在 cards.js 之后：它们把自己并进 CARDS，并检查 id 冲突 -->
@@ -186,7 +188,7 @@
 <!-- 叙事（M79 / R4）：序幕 · 三角色结局 · 事件链 -->
 <script src="js/data/story.js?v=M79"></script>
 <script src="js/data/sfx-profile.js"></script>
-<script src="js/data/relics.js?v=M78"></script>
+<script src="js/data/relics.js?v=M107"></script>
 <script src="js/data/events.js?v=M60"></script>
 <script src="js/data/enemies.js?v=M80"></script>
 <script src="js/core/combat.js?v=M89"></script>
@@ -211,8 +213,8 @@
 <script src="js/ui/audio.js?v=M59"></script>
 <script src="js/ui/render.js?v=M88"></script>
 <script src="js/ui/render-map.js?v=M87"></script>
-<script src="js/ui/render-node.js?v=M89"></script>
-<script src="js/ui/app.js?v=M89"></script>
+<script src="js/ui/render-node.js?v=M107"></script>
+<script src="js/ui/app.js?v=M107"></script>
 <script>App.boot({ menu: true });</script>
 </body>
 </html>

@@ -27,6 +27,8 @@ const CHARACTERS = {
     frameColor: '#5F5E5A', // 铁灰
     style: '直白工业词 · 直角边框 · 铆钉装饰',
     blurb: '不玩花活。格挡与伤害双向转化，稳定滚雪球。',
+    kit: '格挡能换成伤害，伤害也能换成格挡。不攒资源，把同一口凿子用到钝。',
+    quote: '「凹槽刻到一半也算数。下一双手会接着凿。」',
     resource: null,
     unlock: '开局可用',
     unlockDl: 0, // §3.1 解锁链：0 = 开局可用
@@ -45,6 +47,8 @@ const CHARACTERS = {
     frameColor: '#1D9E75', // 病绿
     style: '学术病历词 · 细衬线 · 圆角 · 细胞纹样',
     blurb: '靠样本运转。前期最弱，资源成型后翻盘。',
+    kit: '样本每回合自己长出来，攒满才能动真正的手术。前期最弱，成型之后翻盘。',
+    quote: '「病因待查。症状本身，往往就是病灶。」',
     resource: {
       key: 'sample',
       name: '样本',
@@ -69,6 +73,8 @@ const CHARACTERS = {
     frameColor: '#D85A30', // 燃橙
     style: '仪式祷告词 · 手写体 · 裂痕噪点',
     blurb: '靠余烬运转。卖血换资源，血线越低越猛。',
+    kit: '挨打和自伤都会留下余烬。血越少，火越旺。',
+    quote: '「火种不在井底。火种是把它带到井底来的那件事。」',
     resource: {
       key: 'ember',
       name: '余烬',

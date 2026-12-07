@@ -469,6 +469,8 @@ const App = {
     document.getElementById('menu-select').hidden = page !== 'select';
     document.getElementById('menu-settings').hidden = page !== 'settings';
     document.getElementById('menu-codex').hidden = page !== 'codex';
+    const marks = document.getElementById('menu-marks');
+    if (marks) marks.hidden = page !== 'main';
   },
 
   // 首页：清空继续列表、按「有没有进行中的存档」置灰继续按钮
@@ -490,6 +492,22 @@ const App = {
       dbtn.disabled = false;
       dbtn.title = won ? '今日已通关，仍可再打' : '今天全世界同一张卷子';
     }
+    this.renderMenuMarks();
+  },
+
+  // 首页井壁：三个角色各十道刻痕。满的是回来过的人，空的是还没刻上的。
+  renderMenuMarks() {
+    const el = document.getElementById('menu-marks');
+    if (!el || typeof Progress === 'undefined') return;
+    el.innerHTML = '<div class="mm-cap">井壁刻痕</div><div class="mm-row">' +
+      CHAR_ORDER.map(function (id) {
+        const dl = Progress.dl(id);
+        let ticks = '';
+        for (let i = 1; i <= 10; i++) ticks += '<i class="' + (i <= dl ? 'is-on' : '') + '"></i>';
+        return '<div class="mm" title="' + CHARACTERS[id].name + ' DL' + dl + '">' +
+          '<span class="mm-name">' + CHARACTERS[id].name + '</span>' +
+          '<span class="mm-ticks">' + ticks + '</span></div>';
+      }).join('') + '</div>';
   },
 
   // 本地日期键 'YYYY-MM-DD'。每日挑战的卷子按它派生 —— 用本地时间，
@@ -536,6 +554,7 @@ const App = {
       dl: 0,
     };
     this.renderMenuChars();
+    this.applyCharTheme(this._menuSel.charId);
     this.menuPage('select');
   },
 
@@ -547,14 +566,15 @@ const App = {
       const ok = Progress.isUnlocked(id);
       const sel = ok && self._menuSel.charId === id;
       return '<div class="mchar' + (ok ? '' : ' is-locked') + (sel ? ' is-sel' : '') +
-        '" data-mchar="' + id + '">' +
+        '" data-mchar="' + id + '" style="--accent:' + ch.frameColor + '">' +
         '<div class="mchar-portrait"><img src="preview-assets-v3/' + id + '-cut.png" alt="' + ch.name + '">' +
         (ok ? '' : '<div class="mchar-lock"><span class="mchar-lock-icon">🔒</span><span>' + ch.unlock + '</span></div>') +
         '</div>' +
         '<div class="mchar-name">' + ch.name + '</div>' +
         '<div class="mchar-role">' + ch.role + '</div>' +
-        '<div class="mchar-dl">刻痕 DL' + Progress.dl(id) + '</div>' +
-        '<div class="mchar-blurb">' + ch.blurb + '</div>' +
+        '<div class="mchar-dl">井壁刻痕 DL' + Progress.dl(id) + '</div>' +
+        '<div class="mchar-kit">' + (ch.kit || ch.blurb) + '</div>' +
+        (ch.quote ? '<div class="mchar-quote">' + ch.quote + '</div>' : '') +
         '</div>';
     }).join('');
     this.renderMenuDls();
@@ -679,6 +699,7 @@ const App = {
       if (!el || !Progress.isUnlocked(el.dataset.mchar)) return; // 未解锁：点不动
       App._menuSel.charId = el.dataset.mchar;
       App._menuSel.dl = 0; // 换角色后重新落在该角色的最高档
+      App.applyCharTheme(el.dataset.mchar);
       App.renderMenuChars();
     });
     document.getElementById('menu-dls').addEventListener('click', function (e) {
@@ -874,7 +895,9 @@ const App = {
       }
       return '<div class="rcard rc-' + (r.rarity || 'common') + (seen ? '' : ' is-dim') + '">' +
         '<div class="rnm">' + r.name + '</div>' +
-        '<div class="rtext">' + (seen ? r.text : '？？？') + '</div></div>';
+        '<div class="rtext">' + (seen ? r.text : '？？？') +
+        (seen && typeof relicFlavorHtml === 'function' ? relicFlavorHtml(r) : '') +
+        '</div></div>';
     }).join('');
     html += '<div class="codex-sec">遗物<span class="codex-cnt">已收集 ' + rlit + ' / ' +
       Object.keys(RELICS).length + '（可拾取 ' + relicPool().length + '）</span></div>' +
@@ -1139,6 +1162,14 @@ const App = {
     const s = Run.state;
     const n = Run.current();
     document.getElementById('act-name').textContent = s.map.actName;
+    const segEl = document.getElementById('loc-seg');
+    if (segEl) {
+      const seg = (s.map && typeof actSegment === 'function')
+        ? actSegment(s.map.actId, n.depth) : null;
+      const short = seg && seg.name ? seg.name.replace(/^第.+? · /, '') : '';
+      segEl.hidden = !short;
+      segEl.textContent = short ? ' · ' + short : '';
+    }
     document.getElementById('loc-depth').textContent = 'D' + n.depth;
     document.getElementById('loc-type').textContent = NODE_TYPES[n.type].label;
     document.getElementById('run-hp').textContent = s.hp;
